@@ -1,0 +1,25 @@
+{
+  "protocolo": "451/9/307; teste exploratório já consultado",
+  "precos": 800,
+  "horizontes": 10,
+  "seeds": [
+    42,
+    7,
+    21,
+    84,
+    123
+  ],
+  "total_configuracoes_planejadas": 100,
+  "representacoes": [
+    "diferenca",
+    "retorno",
+    "media2",
+    "media3",
+    "direcao",
+    "log",
+    "SG"
+  ],
+  "auditoria": "Prefixos causais, fatores congelados, SG com atraso de 2; novos checkpoints auditados com pesos fixos. Previsões antigas: base e métricas conferidas, sem novo fit.",
+  "extensao": "Marcos incompatíveis requerem nova trajetória; previsões anteriores não são substituídas.",
+  "limitacao": "Seleção exploratória no teste, não confirmação de generalização temporal."
+}

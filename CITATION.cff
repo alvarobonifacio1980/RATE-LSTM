@@ -1,0 +1,8 @@
+cff-version: 1.2.0
+message: "Cite este artefato computacional ao utilizá-lo."
+title: "RATE-LSTM: previsão de preços da PETR4 utilizando variações diárias como informação auxiliar"
+authors:
+  - family-names: Bonifacio
+    given-names: Alvaro
+repository-code: https://github.com/alvarobonifacio1980/RATE-LSTM
+type: software

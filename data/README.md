@@ -1,0 +1,1 @@
+800 fechamentos ajustados PETR4, 13/07/2023 a 24/09/2026, recuperados da saída registrada no notebook original (800 valores). Fonte: https://brapi.dev/docs/acoes/historico. Um valor por linha, ordem cronológica. Direitos da fonte permanecem aplicáveis.
