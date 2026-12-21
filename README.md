@@ -18,7 +18,14 @@ Somente uma das 20 execuções RATE superou a persistência; as quatro médias f
 
 ## Execução no Colab
 
-Copie as pastas `data` e `results` para `MyDrive/RATE-LSTM` no Google Drive. Abra `analise_resultados.ipynb` no Colab para recalcular métricas e gráficos sem treinamento. `rate_lstm.ipynb` preserva o histórico experimental com caminhos adaptados; o treinamento integral exige checkpoints e intermediários históricos não incluídos. As versões registradas no ambiente original constam em `requirements.txt` (compatibilidade com Colab não garantida).
+| Notebook | Abrir |
+|---|---|
+| Auditoria dos resultados (recomendado) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/alvarobonifacio1980/RATE-LSTM/blob/main/analise_resultados.ipynb) |
+| Histórico de treinamento | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/alvarobonifacio1980/RATE-LSTM/blob/main/rate_lstm.ipynb) |
+
+Abra o notebook de auditoria e execute as células em ordem. A primeira célula monta seu Google Drive, cria `MyDrive/RATE-LSTM`, baixa os insumos públicos ausentes e verifica as dependências. Arquivos existentes são preservados. Não é necessário compartilhar o Drive pessoal nem enviar arquivos manualmente. As métricas e os gráficos são recalculados sem treinamento.
+
+O notebook histórico preserva o experimento; o treinamento integral exige checkpoints e intermediários não incluídos. `requirements.txt` registra as versões originais; a preparação verifica importações sem substituir automaticamente os pacotes do Colab. A execução integral no Colab ainda não foi validada.
 
 ## Referências e dados
 
