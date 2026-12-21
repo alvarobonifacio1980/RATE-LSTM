@@ -2,23 +2,28 @@
 
 [Português](README.md)
 
-PETR4 stock price forecasting using daily price changes as auxiliary information. Shared-weight LSTM branches process prices and signed first differences, combining representations and squared prediction losses.
+PETR4 stock price forecasting using signed first differences (Pₜ − Pₜ₋₁) as auxiliary information. Two shared-weight LSTM branches process prices and differences and produce ten-horizon forecasts. The auxiliary input is causal, with no smoothing or future information.
 
-## Experiment
+## Experiment and results
 
-800 adjusted daily closes (July 13, 2023–September 24, 2026); 451 training windows, 9 excluded windows and 307 test windows. Training maximum scaled to 0.9. Ten-horizon training, with analysis focused on T+1. Four finalist configurations and five seeds (42, 7, 21, 84, 123).
+800 adjusted daily closes (July 13, 2023–September 24, 2026); 451 training windows, 9 excluded to avoid overlapping targets, and 307 test windows. Training maximum scaled to 0.9. Four finalist configurations, five seeds (42, 7, 21, 84, 123).
 
-Best normalized T+1 RMSE: 0.01671942 versus 0.01679008 for persistence (0.42% reduction). Only one of 20 RATE runs beat persistence; all four configuration means were worse. RATE beat the matched DIFF control in all 20 paired comparisons. Test results informed configuration selection; findings are exploratory and do not establish temporal generalization. A price-only LSTM and a new independent period are future controls.
+| Metric (normalized scale) | RATE-LSTM: best run | Persistence |
+|---|---:|---:|
+| T+1 RMSE | 0.01671942 | 0.01679008 |
+| Aggregate T+1–T+10 RMSE | 0.16916369 | 0.13886528 |
 
-## Colab
+The minima are from different runs. The best T+1 run reduced RMSE by 0.42%. Only one of 20 runs beat persistence at T+1; none of the four configuration means did. Test results informed selection; the findings are exploratory and do not establish robust improvement or temporal generalization.
 
-| Notebook | Open |
-|---|---|
-| Results audit (recommended) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/alvarobonifacio1980/RATE-LSTM/blob/main/analise_resultados.ipynb) |
-| Historical training notebook | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/alvarobonifacio1980/RATE-LSTM/blob/main/rate_lstm.ipynb) |
+## Notebook
 
-Open the results audit notebook and run its cells in order. The first code cell mounts your Google Drive, creates `MyDrive/RATE-LSTM`, downloads missing public inputs and checks required imports. Existing files are preserved. No personal Drive sharing or manual upload is needed. Metrics and plots are recomputed without training.
+[View results](rate_lstm.ipynb) · [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/alvarobonifacio1980/RATE-LSTM/blob/main/rate_lstm.ipynb)
 
-The historical notebook preserves the experimental history; full training requires historical checkpoints and intermediate files not included. `requirements.txt` records original environment versions; the setup checks imports rather than automatically replacing Colab packages. End-to-end execution in Colab has not yet been verified.
+The notebook includes saved tables and plots and recomputes metrics from archived original predictions without retraining. Optional code trains a finalist configuration from scratch; retraining was not performed for this publication.
 
-See the [Portuguese README](README.md) for references and data provenance. Experimental artifact, not financial advice. Third-party rights remain applicable.
+In Colab the setup mounts Google Drive under `MyDrive/RATE-LSTM` and downloads missing inputs from GitHub. Locally, run in the repository root. NumPy, pandas and Matplotlib are required; TensorFlow is only required for training. `requirements.txt` records original environment versions. Full Colab execution has not been tested.
+
+- `data/petr4.txt`: 800 adjusted closing prices, chronological order.
+- `results/resultados_rate.zip`: metrics and predictions for the 20 finalist runs, normalized actual prices and persistence. Trained weights are not included.
+
+See the [Portuguese README](README.md) for references and use [CITATION.cff](CITATION.cff) to cite this artifact. Experimental artifact, not financial advice. Third-party rights remain applicable.
