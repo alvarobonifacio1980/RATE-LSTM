@@ -12,6 +12,13 @@ Best normalized T+1 RMSE: 0.01671942 versus 0.01679008 for persistence (0.42% re
 
 ## Colab
 
-Copy `data` and `results` into `MyDrive/RATE-LSTM` on Google Drive. Open `analise_resultados.ipynb` to recompute metrics and plots without training. `rate_lstm.ipynb` preserves the experimental history with portable paths; full training requires historical checkpoints and intermediate files not included. `requirements.txt` records original environment versions, not guaranteed Colab compatibility.
+| Notebook | Open |
+|---|---|
+| Results audit (recommended) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/alvarobonifacio1980/RATE-LSTM/blob/main/analise_resultados.ipynb) |
+| Historical training notebook | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/alvarobonifacio1980/RATE-LSTM/blob/main/rate_lstm.ipynb) |
+
+Open the results audit notebook and run its cells in order. The first code cell mounts your Google Drive, creates `MyDrive/RATE-LSTM`, downloads missing public inputs and checks required imports. Existing files are preserved. No personal Drive sharing or manual upload is needed. Metrics and plots are recomputed without training.
+
+The historical notebook preserves the experimental history; full training requires historical checkpoints and intermediate files not included. `requirements.txt` records original environment versions; the setup checks imports rather than automatically replacing Colab packages. End-to-end execution in Colab has not yet been verified.
 
 See the [Portuguese README](README.md) for references and data provenance. Experimental artifact, not financial advice. Third-party rights remain applicable.
